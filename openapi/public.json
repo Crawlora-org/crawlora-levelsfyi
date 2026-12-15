@@ -1,0 +1,2663 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CitiesResponse": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.City"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.City": {
+      "properties": {
+        "country_flag": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "string"
+        },
+        "dma_id": {
+          "type": "string"
+        },
+        "dma_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.Color": {
+      "properties": {
+        "blue": {
+          "type": "integer"
+        },
+        "green": {
+          "type": "integer"
+        },
+        "red": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunitiesResponse": {
+      "properties": {
+        "communities": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.Community"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.Community": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "background_image_id": {
+          "type": "integer"
+        },
+        "company": {
+          "type": "object"
+        },
+        "company_id": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_id": {
+          "type": "integer"
+        },
+        "is_default": {
+          "type": "boolean"
+        },
+        "is_private": {
+          "type": "boolean"
+        },
+        "members_total": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_community_id": {
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "general",
+            "role"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityComment": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "by_admin": {
+          "type": "boolean"
+        },
+        "by_mentor": {
+          "type": "boolean"
+        },
+        "can_edit": {
+          "type": "boolean"
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CommunityComment"
+          },
+          "type": "array"
+        },
+        "complaint": {
+          "type": "boolean"
+        },
+        "complaints": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "edited_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "identity": {
+          "$ref": "#/definitions/levelsfyi.CommunityIdentity"
+        },
+        "is_author": {
+          "type": "boolean"
+        },
+        "is_deleted": {
+          "type": "boolean"
+        },
+        "is_my": {
+          "type": "boolean"
+        },
+        "parent_comment_id": {
+          "type": "integer"
+        },
+        "reaction": {
+          "type": "object"
+        },
+        "reactions": {
+          "type": "integer"
+        },
+        "reactions_items": {
+          "type": "object"
+        },
+        "replies_count": {
+          "type": "integer"
+        },
+        "user_id": {
+          "description": "The fields below are published only by the source's load-more call\n(levelsfyi-community-comments), not by the first comment window a thread\nembeds, so they are omitted when absent.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityCommentsResponse": {
+      "properties": {
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CommunityComment"
+          },
+          "type": "array"
+        },
+        "comments_count": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "order": {
+          "enum": [
+            "DESC",
+            "ASC"
+          ],
+          "type": "string"
+        },
+        "thread_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityFeedResponse": {
+      "properties": {
+        "community_id": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_count": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        },
+        "skip_thread_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "threads": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CommunityThread"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityIdentity": {
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "company_icon_url": {
+          "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "job_family": {
+          "type": "string"
+        },
+        "major": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "university": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityScores": {
+      "properties": {
+        "post_score": {
+          "type": "number"
+        },
+        "time_decay": {
+          "type": "number"
+        },
+        "total_score": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CommunityThread": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "by_admin": {
+          "type": "boolean"
+        },
+        "by_mentor": {
+          "type": "boolean"
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CommunityComment"
+          },
+          "type": "array"
+        },
+        "comments_and_replies_count": {
+          "type": "integer"
+        },
+        "comments_count": {
+          "type": "integer"
+        },
+        "community": {
+          "$ref": "#/definitions/levelsfyi.Community"
+        },
+        "community_pin_end_date": {
+          "type": "string"
+        },
+        "complaint": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "files": {
+          "type": "object"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "hash_tags": {
+          "type": "object"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "identity": {
+          "$ref": "#/definitions/levelsfyi.CommunityIdentity"
+        },
+        "is_my": {
+          "type": "boolean"
+        },
+        "link_preview": {
+          "type": "object"
+        },
+        "news_story": {
+          "type": "object"
+        },
+        "offers": {
+          "type": "object"
+        },
+        "pin_end_date": {
+          "type": "string"
+        },
+        "poll": {
+          "type": "object"
+        },
+        "publish_at": {
+          "type": "string"
+        },
+        "reaction": {
+          "type": "object"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "reactions_total": {
+          "type": "integer"
+        },
+        "salary_id": {
+          "type": "object"
+        },
+        "scores": {
+          "$ref": "#/definitions/levelsfyi.CommunityScores"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "post",
+            "offerReview"
+          ],
+          "type": "string"
+        },
+        "views": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompaniesByLevelFamily": {
+      "properties": {
+        "companies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "job_family": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompaniesByLevelResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "job_families": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CompaniesByLevelFamily"
+          },
+          "type": "array"
+        },
+        "job_family_slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompanyDefaultCountry": {
+      "properties": {
+        "company_slug": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "integer"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "country_slug": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompanyMatch": {
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompanyProfile": {
+      "properties": {
+        "aliases": {
+          "type": "string"
+        },
+        "benefits_page": {
+          "type": "string"
+        },
+        "career_page": {
+          "type": "string"
+        },
+        "color": {
+          "$ref": "#/definitions/levelsfyi.Color"
+        },
+        "company_type": {
+          "enum": [
+            "public",
+            "private",
+            "government"
+          ],
+          "type": "string"
+        },
+        "cover_image": {
+          "type": "string"
+        },
+        "crunchbase": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "employee_count": {
+          "type": "integer"
+        },
+        "employee_count_range": {
+          "type": "string"
+        },
+        "estimated_annual_revenue": {
+          "type": "string"
+        },
+        "estimated_valuation": {
+          "type": "string"
+        },
+        "front_loaded_vesting": {
+          "type": "boolean"
+        },
+        "funding_stage": {
+          "enum": [
+            "pre_seed",
+            "seed",
+            "series_a",
+            "series_b",
+            "series_c",
+            "series_d",
+            "series_e_plus",
+            "post_ipo"
+          ],
+          "type": "string"
+        },
+        "general_levels": {
+          "type": "string"
+        },
+        "headquarters_address": {
+          "type": "string"
+        },
+        "headquarters_city": {
+          "type": "string"
+        },
+        "headquarters_latitude": {
+          "type": "number"
+        },
+        "headquarters_longitude": {
+          "type": "number"
+        },
+        "headquarters_state": {
+          "type": "string"
+        },
+        "headquarters_state_code": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "icon_large": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "industry": {
+          "type": "string"
+        },
+        "linkedin": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "integer"
+        },
+        "pay_schedule": {
+          "enum": [
+            "Weekly",
+            "Bi-Weekly",
+            "Semi-monthly",
+            "Monthly"
+          ],
+          "type": "string"
+        },
+        "related_companies": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.RelatedCompany"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ticker": {
+          "type": "string"
+        },
+        "twitter": {
+          "type": "string"
+        },
+        "vesting_detail": {
+          "type": "string"
+        },
+        "vesting_schedule": {
+          "type": "string"
+        },
+        "vesting_type": {
+          "enum": [
+            "RSU",
+            "Options"
+          ],
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "year_founded": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CompanySearchResponse": {
+      "properties": {
+        "companies": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.CompanyMatch"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.CurrenciesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "currencies": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.Currency"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.Currency": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "country_slugs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "iso": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.FlexibleInt": {
+      "properties": {
+        "number": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.FocusTag": {
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "display_value": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "job_family": {
+          "type": "string"
+        },
+        "job_role_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.FocusTagsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "focus_tags": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.FocusTag"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.HistogramBand": {
+      "properties": {
+        "p1": {
+          "type": "number"
+        },
+        "p10": {
+          "type": "number"
+        },
+        "p25": {
+          "type": "number"
+        },
+        "p50": {
+          "type": "number"
+        },
+        "p75": {
+          "type": "number"
+        },
+        "p90": {
+          "type": "number"
+        },
+        "p95": {
+          "type": "number"
+        },
+        "p99": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.HistogramResponse": {
+      "properties": {
+        "base_salary": {
+          "$ref": "#/definitions/levelsfyi.HistogramBand"
+        },
+        "bonus": {
+          "$ref": "#/definitions/levelsfyi.HistogramBand"
+        },
+        "bucket_counts": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "job_family": {
+          "type": "string"
+        },
+        "location_slug": {
+          "type": "string"
+        },
+        "stock_grant": {
+          "$ref": "#/definitions/levelsfyi.HistogramBand"
+        },
+        "total_compensation": {
+          "$ref": "#/definitions/levelsfyi.HistogramBand"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.JobFamiliesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "job_families": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.JobFamily"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.JobFamily": {
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.JobTitle": {
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "focus_tag_id": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "job_family_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.JobTitlesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "job_titles": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.JobTitle"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.Location": {
+      "properties": {
+        "country_code_iso2": {
+          "type": "string"
+        },
+        "country_name": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "default_salary_interval": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "state_code": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.LocationsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.Location"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.NewsStoriesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_count": {
+          "type": "integer"
+        },
+        "stories": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.NewsStory"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.NewsStory": {
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "comments_and_replies_count": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "link_preview": {
+          "type": "object"
+        },
+        "post_url": {
+          "type": "string"
+        },
+        "posted_at": {
+          "type": "string"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "reactions_total": {
+          "type": "integer"
+        },
+        "thread": {
+          "type": "object"
+        },
+        "thread_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.RelatedCompany": {
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.SalaryRow": {
+      "properties": {
+        "anonymise": {
+          "type": "boolean"
+        },
+        "base_salary": {
+          "type": "number"
+        },
+        "base_salary_currency": {
+          "type": "string"
+        },
+        "city_id": {
+          "type": "integer"
+        },
+        "comp_perspective": {
+          "enum": [
+            "employee",
+            "offer"
+          ],
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "company_icon": {
+          "type": "string"
+        },
+        "company_size": {
+          "type": "string"
+        },
+        "company_slug": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "dma_id": {
+          "type": "integer"
+        },
+        "employment_type": {
+          "enum": [
+            "full_time",
+            "contract"
+          ],
+          "type": "string"
+        },
+        "focus_tag": {
+          "type": "string"
+        },
+        "funding_stage": {
+          "enum": [
+            "pre_seed",
+            "seed",
+            "series_a",
+            "series_b",
+            "series_c",
+            "series_d",
+            "series_e_plus",
+            "post_ipo"
+          ],
+          "type": "string"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "is_redacted": {
+          "type": "boolean"
+        },
+        "job_family": {
+          "type": "string"
+        },
+        "job_family_slug": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "offer_date": {
+          "type": "string"
+        },
+        "offer_date_raw": {
+          "type": "string"
+        },
+        "salary_format": {
+          "enum": [
+            "gross"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_compensation": {
+          "type": "number"
+        },
+        "user_currency": {
+          "type": "string"
+        },
+        "user_exchange_rate": {
+          "type": "number"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "work_arrangement": {
+          "enum": [
+            "office",
+            "hybrid",
+            "remote"
+          ],
+          "type": "string"
+        },
+        "years_at_company": {
+          "$ref": "#/definitions/levelsfyi.FlexibleInt"
+        },
+        "years_at_level": {
+          "$ref": "#/definitions/levelsfyi.FlexibleInt"
+        },
+        "years_of_experience": {
+          "$ref": "#/definitions/levelsfyi.FlexibleInt"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.SalarySearchResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "hidden": {
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.SalaryRow"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.SitemapEntry": {
+      "properties": {
+        "alternate_links": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.SitemapLink"
+          },
+          "type": "array"
+        },
+        "change_frequency": {
+          "type": "string"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.SitemapLink": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "hreflang": {
+          "type": "string"
+        },
+        "rel": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.SitemapResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.SitemapEntry"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "sitemapindex",
+            "urlset"
+          ],
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.TopCompaniesResponse": {
+      "properties": {
+        "companies": {
+          "items": {
+            "$ref": "#/definitions/levelsfyi.TopCompany"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "country_id": {
+          "type": "integer"
+        },
+        "job_family_slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.TopCompany": {
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "total_compensation": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.citiesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CitiesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.communitiesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CommunitiesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.communityCommentsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CommunityCommentsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.communityFeedResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CommunityFeedResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.communityThreadResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CommunityThread"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.companiesByLevelResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CompaniesByLevelResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.companyDefaultCountryResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CompanyDefaultCountry"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.companyResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CompanyProfile"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.companySearchResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CompanySearchResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.currenciesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.CurrenciesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.focusTagsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.FocusTagsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.histogramResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.HistogramResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.jobFamiliesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.JobFamiliesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.jobTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.JobTitlesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.locationsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.LocationsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.newsStoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.NewsStoriesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.salarySearchResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.SalarySearchResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.sitemapResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.SitemapResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "levelsfyi.topCompaniesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/levelsfyi.TopCompaniesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/levelsfyi/cities": {
+      "get": {
+        "description": "Matches cities by name and returns each match's id, country id and flag, display name, coordinates, and the DMA market id and name it belongs to. Use it to find a city-level location, and to read the DMA market name whose slug form identifies the wider region. The source returns at most 15 matches per query and ranks them itself; a query that matches nothing is an honest empty result.",
+        "operationId": "levelsfyi-cities",
+        "parameters": [
+          {
+            "description": "City name or prefix, 1 to 80 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "seattle"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.citiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Levels.fyi cities, regions and their market ids",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/communities": {
+      "get": {
+        "description": "Returns the source's public community directory: general topic communities (offer review, career advice, interviews, layoffs and others) and role communities, each with its id, name, alias, hash, type, description, privacy and default flags, company id, image ids, parent community id and member count, in source order. Use it to discover the community_id that levelsfyi-community-feed accepts. A thread's own community, including parent communities such as Tech that this directory does not list, is also published on every feed item.",
+        "operationId": "levelsfyi-communities",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.communitiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the public Levels.fyi communities",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/community-comments": {
+      "get": {
+        "description": "Returns a thread's top-level comments, each with its nested replies, past the first window that levelsfyi-community-thread embeds. Every comment carries its id, HTML body, reaction count, author display name, username, job family and employer, author user id, creation and edit times, parent comment, deletion, mentor, admin and authorship flags, reply count, reaction items and complaint flags as the source publishes them. order ranks the comments by reaction count, DESC (most reacted first, the default) or ASC (least reacted first), and limit returns 1 to 100 top-level comments (default 100); comments_count is the source's count of the thread's top-level comments, so a larger count than count means limit cut the list short. The source has no way to page past 100 top-level comments. An unknown thread id returns an empty list rather than an error, so an empty result does not prove the thread exists; take ids from levelsfyi-community-feed.",
+        "operationId": "levelsfyi-community-comments",
+        "parameters": [
+          {
+            "description": "Thread id from levelsfyi-community-feed",
+            "in": "query",
+            "name": "thread_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 12477
+          },
+          {
+            "description": "Comment ranking by reaction count",
+            "enum": [
+              "DESC",
+              "ASC"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "DESC"
+          },
+          {
+            "description": "Top-level comments to return, 1 to 100; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.communityCommentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the full comment list of one Levels.fyi community thread",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/community-feed": {
+      "get": {
+        "description": "Returns one page of the Levels.fyi community forum feed: each thread's id, hash and alias, title, HTML body, author identity (display name, username, job family, employer and employer icon, university, major and verified flag when published), view, comment and reaction counts, reactions by kind, hashtags, link preview, status, post type, creation time, community, attached offers, poll, files and news story, and the source's ranking scores. type selects trending (the scored trending set), new (newest first), relevance (search relevance; requires search) or topOfLastMonth; community_id from levelsfyi-communities narrows to one community; search filters by text; limit returns 1 to 10 threads. The source has no page-number parameter: it pages by exclusion, so pass the thread ids already read as skip_thread_ids (comma-separated, up to 300) and the following threads come back. page is always the source's own 1, and total and page_count are its counts of matching threads left after the exclusions. A search or community with no threads, or a skip list past the end of the set, is an honest empty page.",
+        "operationId": "levelsfyi-community-feed",
+        "parameters": [
+          {
+            "description": "Feed ordering",
+            "enum": [
+              "trending",
+              "new",
+              "relevance",
+              "topOfLastMonth"
+            ],
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "trending"
+          },
+          {
+            "description": "Community id from levelsfyi-communities",
+            "in": "query",
+            "name": "community_id",
+            "type": "integer",
+            "x-example": 5419
+          },
+          {
+            "description": "Text search, 1 to 100 characters; required when type is relevance",
+            "in": "query",
+            "name": "search",
+            "type": "string",
+            "x-example": "amazon"
+          },
+          {
+            "description": "Threads to return, 1 to 10; defaults to 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Thread ids already read, comma-separated, at most 300; the source removes them from its result set and total",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "skip_thread_ids",
+            "type": "array",
+            "x-example": 12605
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.communityFeedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the Levels.fyi community discussion feed",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/community-thread": {
+      "get": {
+        "description": "Returns one community thread with every field the feed carries plus its embedded comment tree: each comment's id, HTML body, reaction count, author identity (display name, username, job family and employer), creation and edit times, parent comment, deletion flag, reply count and nested replies. The source embeds a first window of top-level comments; comments_count (top-level) and comments_and_replies_count (all) are its own totals, so larger totals than the embedded tree mean more comments exist; read the rest with levelsfyi-community-comments. Pass a thread id from levelsfyi-community-feed; an unknown id is a not-found. Reading a thread through this route does not register a view.",
+        "operationId": "levelsfyi-community-thread",
+        "parameters": [
+          {
+            "description": "Thread id from levelsfyi-community-feed",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 12597
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.communityThreadResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one Levels.fyi community thread with its comments",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/companies-by-level": {
+      "get": {
+        "description": "Returns, for each job family, the ordered list of company names the source offers in its level comparison, with a count per family. Pass a job_family_slug from levelsfyi-job-families to read one family, or omit it for every family the source lists. Families and companies keep the source's own order. An unknown job family is an honest empty list rather than an error. Entries are company display names as the source publishes them; use levelsfyi-company-search to resolve a name to a slug.",
+        "operationId": "levelsfyi-companies-by-level",
+        "parameters": [
+          {
+            "description": "Job family slug from levelsfyi-job-families; omit for every family",
+            "in": "query",
+            "name": "job_family_slug",
+            "type": "string",
+            "x-example": "software-engineer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.companiesByLevelResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the companies Levels.fyi publishes level data for, per job family",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/company": {
+      "get": {
+        "description": "Returns one company's directory profile: name, description, website and social links, founding year, employee count, ticker, brand colour, headquarters address with coordinates, icon and cover image, company type, vesting schedule and type, published general level ladder, aliases, tags, industry, pay schedule, career and benefits pages, size and revenue estimates, funding stage and related companies. Pass a company slug from levelsfyi-company-search; an unknown slug is a not-found, not an empty success.",
+        "operationId": "levelsfyi-company",
+        "parameters": [
+          {
+            "description": "Company slug, for example google",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "google"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.companyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one Levels.fyi company profile",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/company-default-country": {
+      "get": {
+        "description": "Returns the market the source opens a company's salary views in: the country id, country slug, country name and local currency. Use the country id with levelsfyi-salaries or levelsfyi-top-companies, or the slug with levelsfyi-histogram, to read a company in its home market. Pass a company slug from levelsfyi-company-search; an unknown slug is a not-found.",
+        "operationId": "levelsfyi-company-default-country",
+        "parameters": [
+          {
+            "description": "Company slug from levelsfyi-company-search",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "google"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.companyDefaultCountryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the country and currency Levels.fyi defaults a company to",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/company-search": {
+      "get": {
+        "description": "Matches Levels.fyi companies by name or prefix and returns each match's display name, slug, icon, entity type, source ranking position and parent. Use it to discover the slug that levelsfyi-company and the company_slug filter on levelsfyi-salaries accept. Results are the source's own ranking order; a query that matches nothing is an honest empty result.",
+        "operationId": "levelsfyi-company-search",
+        "parameters": [
+          {
+            "description": "Company name or prefix, 1 to 80 characters",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "goog"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.companySearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Levels.fyi companies by name",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/currencies": {
+      "get": {
+        "description": "Returns the complete Levels.fyi currency table: each currency's name, ISO-4217 code, numeric ISO code, symbol, conversion rate against USD, and the location slugs that use it. Use it to discover the currency value that levelsfyi-salaries accepts, and to interpret a published compensation in a caller's own currency.",
+        "operationId": "levelsfyi-currencies",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.currenciesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Levels.fyi currencies and their USD conversion rates",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/focus-tags": {
+      "get": {
+        "description": "Returns the complete Levels.fyi focus-tag directory: each tag's numeric id, slug, name, display value, description, owning job family and role id, and aliases. Use it to discover the focus_tag_slug value that levelsfyi-salaries accepts for narrowing a search to one specialism; an unknown slug is an honest empty result rather than an error.",
+        "operationId": "levelsfyi-focus-tags",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.focusTagsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Levels.fyi focus tags",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/histogram": {
+      "get": {
+        "description": "Returns the published pay distribution for one job family in one location: the source's total sample count, its 20 value buckets with the count in each, and the percentile sets it publishes for total compensation, base salary, stock grant and bonus separately. Percentiles the source does not publish for a component stay absent rather than becoming zero. Pass a job_family_slug from levelsfyi-job-families and a location_slug from levelsfyi-locations; the location is required and a location the source has no distribution for is a not-found.",
+        "operationId": "levelsfyi-histogram",
+        "parameters": [
+          {
+            "description": "Job family slug from levelsfyi-job-families",
+            "in": "query",
+            "name": "job_family_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "software-engineer"
+          },
+          {
+            "description": "Location slug from levelsfyi-locations",
+            "in": "query",
+            "name": "location_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "united-states"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.histogramResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the Levels.fyi pay distribution for a job family and location",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/job-families": {
+      "get": {
+        "description": "Returns the complete Levels.fyi job-family directory: each family's slug, numeric id, display name, category, aliases, icon and description. Use it to discover the job_family_slug value that levelsfyi-salaries, levelsfyi-top-companies and levelsfyi-histogram require. The directory is the source's own list, returned in source order with no filtering or paging, and it is the only place these slugs are published.",
+        "operationId": "levelsfyi-job-families",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.jobFamiliesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Levels.fyi job families and their categories",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/job-titles": {
+      "get": {
+        "description": "Returns the complete Levels.fyi job-title directory: each title's numeric id, display name, slug, the id of the job family it belongs to (an id from levelsfyi-job-families), the id of its focus tag when it has one (an id from levelsfyi-focus-tags), its aliases and its description. Use it to normalise free-text job titles to the source's own taxonomy, or to map a title to the job_family_slug the salary routes take. The directory is the source's own list in source order with no filtering or paging; title slugs are not unique across job families, so the numeric id is the identity.",
+        "operationId": "levelsfyi-job-titles",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.jobTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Levels.fyi job titles with their job family and focus tag",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/locations": {
+      "get": {
+        "description": "Resolves one to twenty Levels.fyi location slugs into their numeric id, type, display name, latitude and longitude when published, state and ISO country code, country name, local currency and default salary interval. Use it to discover the country_id that levelsfyi-salaries and levelsfyi-top-companies accept, and the location_slug that levelsfyi-histogram requires. Unknown slugs are rejected by the source wholesale rather than partially resolved, so a 404 means none of the supplied slugs exists.",
+        "operationId": "levelsfyi-locations",
+        "parameters": [
+          {
+            "description": "Comma-separated location slugs, up to 20, for example united-states",
+            "in": "query",
+            "name": "slugs",
+            "required": true,
+            "type": "string",
+            "x-example": "united-states"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.locationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve Levels.fyi location slugs to ids and currency",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/news-stories": {
+      "get": {
+        "description": "Returns a window of the Levels.fyi news story list, the editorial tech and career news the forum's News community is built from, in the source's own order (newest stories first). Each story carries its id, title, HTML description, posted and created times, original article URL and image URL, hash and alias, link preview, comment count, reaction total and reactions, and, for stories the forum threaded, the thread id and the embedded thread record in the source's own shape. limit returns 1 to 100 stories (default 20) and offset skips that many stories from the start of the list; total is the source's count of every story, and page and page_count are its own page numbers for the limit you sent. An offset past the end is an honest empty window.",
+        "operationId": "levelsfyi-news-stories",
+        "parameters": [
+          {
+            "description": "Stories to return, 1 to 100; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Stories to skip from the start of the list; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.newsStoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Levels.fyi editorial news stories",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/salaries": {
+      "get": {
+        "description": "Returns the newest published salary submissions for one job family: company, company slug and icon, title, level, focus tag, years of experience, tenure and time at level, offer date, location with country, DMA and city ids, work arrangement, employment type, compensation perspective and salary format, base salary, total compensation, base salary currency, the caller's currency and the source's exchange rate, company size and funding stage, and the source's redaction and anonymisation flags. Pass a job_family_slug from levelsfyi-job-families; country_ids from levelsfyi-locations, currency from levelsfyi-currencies, company_slug from levelsfyi-company-search and focus_tag_slug from levelsfyi-focus-tags each narrow the set. The source publishes only the first page of any filter: offset 0 is the only offset it accepts and limit tops out at 20, so this route returns the newest 1 to 20 rows and does not advertise further pages. total is the source's own match count for the filter, so total greater than count means more rows exist than this page carries. Rows the source redacts are returned with is_redacted or anonymise set rather than dropped; fields the source publishes as the boolean false or as a range label (\"2-4\", \"11+\") are represented rather than coerced.",
+        "operationId": "levelsfyi-salaries",
+        "parameters": [
+          {
+            "description": "Job family slug from levelsfyi-job-families",
+            "in": "query",
+            "name": "job_family_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "software-engineer"
+          },
+          {
+            "description": "Comma-separated country ids from levelsfyi-locations; omit for no country filter",
+            "in": "query",
+            "name": "country_ids",
+            "type": "string",
+            "x-example": "254"
+          },
+          {
+            "description": "ISO-4217 currency code from levelsfyi-currencies; defaults to USD",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Restrict to one company slug from levelsfyi-company-search",
+            "in": "query",
+            "name": "company_slug",
+            "type": "string",
+            "x-example": "google"
+          },
+          {
+            "description": "Restrict to one focus tag slug from levelsfyi-focus-tags",
+            "in": "query",
+            "name": "focus_tag_slug",
+            "type": "string",
+            "x-example": "ic-packaging"
+          },
+          {
+            "description": "Rows to return, 1 to 20; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.salarySearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read published Levels.fyi salary submissions",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/sitemap": {
+      "get": {
+        "description": "Reads one Levels.fyi sitemap document. Omit the URL for the root index. Follow child URLs until a document returns page links, including public company and job-family URLs. Entries preserve upstream order, standard sitemap metadata, and localized alternate links when present.",
+        "operationId": "levelsfyi-sitemap",
+        "parameters": [
+          {
+            "description": "Exact Levels.fyi sitemap link from a prior response; defaults to the root index",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.levels.fyi/sitemaps/companies-sitemap.xml"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.sitemapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Levels.fyi sitemap links and pages",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    },
+    "/levelsfyi/top-companies": {
+      "get": {
+        "description": "Returns the source's own ranking of companies by median total compensation for one job family and country: rank order in source order, with each company's name, slug, median total compensation and icon. Pass a job_family_slug from levelsfyi-job-families and a country_id from levelsfyi-locations, which the source requires (it answers 400 without one, so there is no default market). An unknown job family is an honest empty ranking rather than an error.",
+        "operationId": "levelsfyi-top-companies",
+        "parameters": [
+          {
+            "description": "Job family slug from levelsfyi-job-families",
+            "in": "query",
+            "name": "job_family_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "software-engineer"
+          },
+          {
+            "description": "Country id from levelsfyi-locations, for example 254 for United States",
+            "in": "query",
+            "name": "country_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 254
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/levelsfyi.topCompaniesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the Levels.fyi top-paying companies for a job family",
+        "tags": [
+          "levelsfyi"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "levelsfyi"
+    }
+  ]
+}

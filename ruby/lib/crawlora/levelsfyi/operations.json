@@ -1,0 +1,767 @@
+{
+  "platform": "levelsfyi",
+  "operationCount": 19,
+  "operationIds": [
+    "levelsfyi-cities",
+    "levelsfyi-communities",
+    "levelsfyi-community-comments",
+    "levelsfyi-community-feed",
+    "levelsfyi-community-thread",
+    "levelsfyi-companies-by-level",
+    "levelsfyi-company",
+    "levelsfyi-company-default-country",
+    "levelsfyi-company-search",
+    "levelsfyi-currencies",
+    "levelsfyi-focus-tags",
+    "levelsfyi-histogram",
+    "levelsfyi-job-families",
+    "levelsfyi-job-titles",
+    "levelsfyi-locations",
+    "levelsfyi-news-stories",
+    "levelsfyi-salaries",
+    "levelsfyi-sitemap",
+    "levelsfyi-top-companies"
+  ],
+  "methods": {
+    "cities": "levelsfyi-cities",
+    "communities": "levelsfyi-communities",
+    "community_comments": "levelsfyi-community-comments",
+    "community_feed": "levelsfyi-community-feed",
+    "community_thread": "levelsfyi-community-thread",
+    "companies_by_level": "levelsfyi-companies-by-level",
+    "company": "levelsfyi-company",
+    "company_default_country": "levelsfyi-company-default-country",
+    "company_search": "levelsfyi-company-search",
+    "currencies": "levelsfyi-currencies",
+    "focus_tags": "levelsfyi-focus-tags",
+    "histogram": "levelsfyi-histogram",
+    "job_families": "levelsfyi-job-families",
+    "job_titles": "levelsfyi-job-titles",
+    "locations": "levelsfyi-locations",
+    "news_stories": "levelsfyi-news-stories",
+    "salaries": "levelsfyi-salaries",
+    "sitemap": "levelsfyi-sitemap",
+    "top_companies": "levelsfyi-top-companies"
+  },
+  "operations": {
+    "levelsfyi-cities": {
+      "id": "levelsfyi-cities",
+      "method": "GET",
+      "path": "/levelsfyi/cities",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "City name or prefix, 1 to 80 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "seattle"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-communities": {
+      "id": "levelsfyi-communities",
+      "method": "GET",
+      "path": "/levelsfyi/communities",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-community-comments": {
+      "id": "levelsfyi-community-comments",
+      "method": "GET",
+      "path": "/levelsfyi/community-comments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "thread_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "DESC",
+            "ASC"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Thread id from levelsfyi-community-feed",
+          "in": "query",
+          "name": "thread_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 12477
+        },
+        {
+          "description": "Comment ranking by reaction count",
+          "enum": [
+            "DESC",
+            "ASC"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string",
+          "x-example": "DESC"
+        },
+        {
+          "description": "Top-level comments to return, 1 to 100; defaults to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-community-feed": {
+      "id": "levelsfyi-community-feed",
+      "method": "GET",
+      "path": "/levelsfyi/community-feed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "trending",
+            "new",
+            "relevance",
+            "topOfLastMonth"
+          ]
+        },
+        {
+          "name": "community_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "skip_thread_ids",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Feed ordering",
+          "enum": [
+            "trending",
+            "new",
+            "relevance",
+            "topOfLastMonth"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "trending"
+        },
+        {
+          "description": "Community id from levelsfyi-communities",
+          "in": "query",
+          "name": "community_id",
+          "type": "integer",
+          "x-example": 5419
+        },
+        {
+          "description": "Text search, 1 to 100 characters; required when type is relevance",
+          "in": "query",
+          "name": "search",
+          "type": "string",
+          "x-example": "amazon"
+        },
+        {
+          "description": "Threads to return, 1 to 10; defaults to 10",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Thread ids already read, comma-separated, at most 300; the source removes them from its result set and total",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "skip_thread_ids",
+          "type": "array",
+          "x-example": 12605
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-community-thread": {
+      "id": "levelsfyi-community-thread",
+      "method": "GET",
+      "path": "/levelsfyi/community-thread",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Thread id from levelsfyi-community-feed",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 12597
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-companies-by-level": {
+      "id": "levelsfyi-companies-by-level",
+      "method": "GET",
+      "path": "/levelsfyi/companies-by-level",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "job_family_slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Job family slug from levelsfyi-job-families; omit for every family",
+          "in": "query",
+          "name": "job_family_slug",
+          "type": "string",
+          "x-example": "software-engineer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-company": {
+      "id": "levelsfyi-company",
+      "method": "GET",
+      "path": "/levelsfyi/company",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Company slug, for example google",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "google"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-company-default-country": {
+      "id": "levelsfyi-company-default-country",
+      "method": "GET",
+      "path": "/levelsfyi/company-default-country",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Company slug from levelsfyi-company-search",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "google"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-company-search": {
+      "id": "levelsfyi-company-search",
+      "method": "GET",
+      "path": "/levelsfyi/company-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Company name or prefix, 1 to 80 characters",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "goog"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-currencies": {
+      "id": "levelsfyi-currencies",
+      "method": "GET",
+      "path": "/levelsfyi/currencies",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-focus-tags": {
+      "id": "levelsfyi-focus-tags",
+      "method": "GET",
+      "path": "/levelsfyi/focus-tags",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-histogram": {
+      "id": "levelsfyi-histogram",
+      "method": "GET",
+      "path": "/levelsfyi/histogram",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "job_family_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "location_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Job family slug from levelsfyi-job-families",
+          "in": "query",
+          "name": "job_family_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "software-engineer"
+        },
+        {
+          "description": "Location slug from levelsfyi-locations",
+          "in": "query",
+          "name": "location_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "united-states"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-job-families": {
+      "id": "levelsfyi-job-families",
+      "method": "GET",
+      "path": "/levelsfyi/job-families",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-job-titles": {
+      "id": "levelsfyi-job-titles",
+      "method": "GET",
+      "path": "/levelsfyi/job-titles",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-locations": {
+      "id": "levelsfyi-locations",
+      "method": "GET",
+      "path": "/levelsfyi/locations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slugs",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated location slugs, up to 20, for example united-states",
+          "in": "query",
+          "name": "slugs",
+          "required": true,
+          "type": "string",
+          "x-example": "united-states"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-news-stories": {
+      "id": "levelsfyi-news-stories",
+      "method": "GET",
+      "path": "/levelsfyi/news-stories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Stories to return, 1 to 100; defaults to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Stories to skip from the start of the list; defaults to 0",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-salaries": {
+      "id": "levelsfyi-salaries",
+      "method": "GET",
+      "path": "/levelsfyi/salaries",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "job_family_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "company_slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "focus_tag_slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Job family slug from levelsfyi-job-families",
+          "in": "query",
+          "name": "job_family_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "software-engineer"
+        },
+        {
+          "description": "Comma-separated country ids from levelsfyi-locations; omit for no country filter",
+          "in": "query",
+          "name": "country_ids",
+          "type": "string",
+          "x-example": "254"
+        },
+        {
+          "description": "ISO-4217 currency code from levelsfyi-currencies; defaults to USD",
+          "in": "query",
+          "name": "currency",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Restrict to one company slug from levelsfyi-company-search",
+          "in": "query",
+          "name": "company_slug",
+          "type": "string",
+          "x-example": "google"
+        },
+        {
+          "description": "Restrict to one focus tag slug from levelsfyi-focus-tags",
+          "in": "query",
+          "name": "focus_tag_slug",
+          "type": "string",
+          "x-example": "ic-packaging"
+        },
+        {
+          "description": "Rows to return, 1 to 20; defaults to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-sitemap": {
+      "id": "levelsfyi-sitemap",
+      "method": "GET",
+      "path": "/levelsfyi/sitemap",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Levels.fyi sitemap link from a prior response; defaults to the root index",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.levels.fyi/sitemaps/companies-sitemap.xml"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "levelsfyi-top-companies": {
+      "id": "levelsfyi-top-companies",
+      "method": "GET",
+      "path": "/levelsfyi/top-companies",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "job_family_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Job family slug from levelsfyi-job-families",
+          "in": "query",
+          "name": "job_family_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "software-engineer"
+        },
+        {
+          "description": "Country id from levelsfyi-locations, for example 254 for United States",
+          "in": "query",
+          "name": "country_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 254
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
